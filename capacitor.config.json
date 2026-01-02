@@ -1,0 +1,14 @@
+{
+  "appId": "com.miniapps.ai",
+  "appName": "MiniApps AI",
+  "webDir": ".output/public",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "automatic"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}

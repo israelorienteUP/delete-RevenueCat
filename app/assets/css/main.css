@@ -1,0 +1,302 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --safe-area-top: env(safe-area-inset-top);
+  --safe-area-bottom: env(safe-area-inset-bottom);
+  --safe-area-left: env(safe-area-inset-left);
+  --safe-area-right: env(safe-area-inset-right);
+}
+
+/* ========================================
+   NATIVE APP BEHAVIOR STYLES
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* Disable text selection globally */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  /* Disable tap highlight */
+  -webkit-tap-highlight-color: transparent;
+  /* Disable touch callout (long press menu) */
+  -webkit-touch-callout: none;
+}
+
+/* Allow text selection only in inputs and textareas */
+input,
+textarea,
+[contenteditable="true"] {
+  -webkit-user-select: text;
+  -moz-user-select: text;
+  -ms-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+html {
+  /* Prevent pull-to-refresh and overscroll effects */
+  overscroll-behavior: none;
+  /* Smooth scrolling - REMOVE for better mobile performance */
+  /* scroll-behavior: smooth; */
+  /* Prevent iOS text size adjust */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* Prevent double-tap zoom on iOS */
+  touch-action: manipulation;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  /* Prevent elastic scrolling on iOS */
+  position: fixed;
+  width: 100%;
+  /* Disable overscroll */
+  overscroll-behavior-y: none;
+  /* Prevent double-tap zoom */
+  touch-action: manipulation;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f5f5f5;
+  color: #1a1a1a;
+  padding-top: var(--safe-area-top);
+  padding-bottom: var(--safe-area-bottom);
+  padding-left: var(--safe-area-left);
+  padding-right: var(--safe-area-right);
+  /* Font smoothing for native feel */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Prevent text inflation */
+  text-rendering: optimizeLegibility;
+}
+
+/* ========================================
+   TOUCH & INTERACTION STYLES
+   ======================================== */
+
+/* Native-like button press effect */
+button,
+.clickable,
+[role="button"] {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  /* Prevent text selection on buttons */
+  -webkit-user-select: none;
+  user-select: none;
+  /* Remove iOS tap delay */
+  touch-action: manipulation;
+  /* Active state for native feel - use transform with will-change for GPU */
+  transition: opacity 0.15s ease-out, transform 0.15s ease-out;
+  will-change: transform, opacity;
+}
+
+button:active,
+.clickable:active,
+[role="button"]:active {
+  opacity: 0.7;
+  transform: scale(0.98);
+}
+
+/* Disable button active state when disabled */
+button:disabled,
+.clickable:disabled {
+  opacity: 0.5;
+  transform: none;
+  pointer-events: none;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: inherit;
+  -webkit-user-drag: none;
+}
+
+/* Prevent image dragging */
+img,
+svg {
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Allow pointer events on clickable images */
+img.clickable,
+svg.clickable,
+button img,
+button svg,
+a img,
+a svg {
+  pointer-events: auto;
+}
+
+ul {
+  list-style: none;
+}
+
+/* ========================================
+   SCROLLABLE CONTAINERS
+   ======================================== */
+
+.scrollable,
+[data-scrollable] {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  /* Allow vertical scroll, prevent zoom */
+  touch-action: pan-y;
+  /* Hide scrollbar on mobile for native feel */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollable::-webkit-scrollbar,
+[data-scrollable]::-webkit-scrollbar {
+  display: none;
+}
+
+/* Horizontal scroll */
+.scrollable-x,
+[data-scrollable-x] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  /* Allow horizontal scroll, prevent zoom */
+  touch-action: pan-x;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollable-x::-webkit-scrollbar,
+[data-scrollable-x]::-webkit-scrollbar {
+  display: none;
+}
+
+/* Desktop scrollbar (only for larger screens) */
+@media (min-width: 1024px) and (hover: hover) {
+  .scrollable::-webkit-scrollbar,
+  [data-scrollable]::-webkit-scrollbar {
+    display: block;
+    width: 6px;
+  }
+
+  .scrollable::-webkit-scrollbar-track,
+  [data-scrollable]::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollable::-webkit-scrollbar-thumb,
+  [data-scrollable]::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 3px;
+  }
+}
+
+/* ========================================
+   FOCUS STYLES (for accessibility)
+   ======================================== */
+
+/* Remove default focus outline, add custom for keyboard navigation */
+*:focus {
+  outline: none;
+}
+
+*:focus-visible {
+  outline: 2px solid #007AFF;
+  outline-offset: 2px;
+}
+
+/* ========================================
+   NATIVE INPUTS
+   ======================================== */
+
+input,
+textarea,
+select {
+  /* Native appearance */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  /* Font */
+  font-family: inherit;
+  font-size: 16px; /* Prevent iOS zoom on focus */
+  /* Border radius for iOS */
+  border-radius: 8px;
+}
+
+/* Prevent iOS zoom on input focus */
+@supports (-webkit-touch-callout: none) {
+  input,
+  textarea,
+  select {
+    font-size: max(16px, 1em);
+  }
+}
+
+/* ========================================
+   OVERLAY STYLES
+   ======================================== */
+
+/* Overlay for sidebar */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 99;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  /* Prevent scroll behind overlay */
+  touch-action: none;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+/* Allow text selection when needed */
+.selectable {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+  -webkit-touch-callout: default !important;
+}
+
+/* Prevent any interaction */
+.no-interaction {
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+/* Hide on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .hide-on-touch {
+    display: none !important;
+  }
+}
+
+/* Show only on touch devices */
+@media (hover: hover) and (pointer: fine) {
+  .show-on-touch-only {
+    display: none !important;
+  }
+}
